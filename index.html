@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Trámite Documentario</title>
+    <!-- Inclusión de Tailwind CSS para un diseño moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Uso de la fuente Inter de Google Fonts para una mejor tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos personalizados y configuración de la fuente base */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Ocultar las flechas en los campos de tipo número */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        /* Estilo para el área de arrastrar y soltar cuando se arrastra un archivo sobre ella */
+        .drag-over {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
+
+    <div class="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div class="p-8">
+            <!-- Encabezado del formulario -->
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800">Mesa de Partes Virtual</h1>
+                <p class="text-gray-500 mt-2">Registre su documento de forma rápida y segura.</p>
+            </div>
+
+            <!-- Formulario principal -->
+            <form id="documentForm" novalidate>
+                <!-- Sección de datos del remitente -->
+                <fieldset class="border-t border-gray-200 pt-6 mb-8">
+                    <legend class="text-lg font-semibold text-gray-700 mb-4">1. Datos del Remitente</legend>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="fullName" class="block text-sm font-medium text-gray-600 mb-1">Nombres y Apellidos</label>
+                            <input type="text" id="fullName" name="fullName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150" placeholder="Ej: Juan Pérez García" required>
+                            <p class="text-red-500 text-xs mt-1 hidden">Este campo es obligatorio.</p>
+                        </div>
+                        <div>
+                            <label for="idNumber" class="block text-sm font-medium text-gray-600 mb-1">DNI / Carnet de Extranjería</label>
+                            <input type="number" id="idNumber" name="idNumber" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150" placeholder="Ej: 71234567" required>
+                            <p class="text-red-500 text-xs mt-1 hidden">Este campo es obligatorio.</p>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-600 mb-1">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150" placeholder="ejemplo@correo.com" required>
+                            <p class="text-red-500 text-xs mt-1 hidden">Ingrese un correo válido.</p>
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-600 mb-1">Teléfono de Contacto</label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150" placeholder="Ej: 987654321" required>
+                            <p class="text-red-500 text-xs mt-1 hidden">Este campo es obligatorio.</p>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Sección de datos del documento -->
+                <fieldset class="border-t border-gray-200 pt-6 mb-8">
+                    <legend class="text-lg font-semibold text-gray-700 mb-4">2. Datos del Documento</legend>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="docType" class="block text-sm font-medium text-gray-600 mb-1">Tipo de Documento</label>
+                            <select id="docType" name="docType" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150" required>
+                                <option value="" disabled selected>Seleccione una opción</option>
+                                <option value="solicitud">Solicitud</option>
+                                <option value="oficio">Oficio</option>
+                                <option value="informe">Informe</option>
+                                <option value="carta">Carta</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                            <p class="text-red-500 text-xs mt-1 hidden">Seleccione un tipo de documento.</p>
+                        </div>
+                        <div>
+                            <label for="destinationArea" class="block text-sm font-medium text-gray-600 mb-1">Área de Destino</p>
+                            <select id="destinationArea" name="destinationArea" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150" required>
+                                <option value="" disabled selected>Seleccione un área</option>
+                                <option value="gerencia">Gerencia General</option>
+                                <option value="rrhh">Recursos Humanos</option>
+                                <option value="logistica">Logística</option>
+                                <option value="contabilidad">Contabilidad</option>
+                                <option value="ti">Tecnologías de la Información</option>
+                            </select>
+                            <p class="text-red-500 text-xs mt-1 hidden">Seleccione un área de destino.</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="subject" class="block text-sm font-medium text-gray-600 mb-1">Asunto</label>
+                            <textarea id="subject" name="subject" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150" placeholder="Describa brevemente el motivo del documento" required></textarea>
+                             <p class="text-red-500 text-xs mt-1 hidden">Este campo es obligatorio.</p>
+                        </div>
+                        <div>
+                            <label for="folios" class="block text-sm font-medium text-gray-600 mb-1">N° de Folios</label>
+                            <input type="number" id="folios" name="folios" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150" placeholder="Cantidad de páginas" required>
+                             <p class="text-red-500 text-xs mt-1 hidden">Este campo es obligatorio.</p>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Sección para adjuntar archivos -->
+                <fieldset class="border-t border-gray-200 pt-6">
+                    <legend class="text-lg font-semibold text-gray-700 mb-4">3. Adjuntar Documento(s)</legend>
+                    <div id="drop-zone" class="flex justify-center items-center w-full">
+                        <label for="fileUpload" class="flex flex-col justify-center items-center w-full h-48 bg-gray-50 rounded-lg border-2 border-gray-300 border-dashed cursor-pointer hover:bg-gray-100 transition">
+                            <div class="flex flex-col justify-center items-center pt-5 pb-6">
+                                <svg class="w-10 h-10 mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-4-4V7a4 4 0 014-4h5l4 4v5a4 4 0 01-4 4H7z"></path></svg>
+                                <p id="upload-text" class="mb-2 text-sm text-gray-500"><span class="font-semibold">Click para subir</span> o arrastra y suelta</p>
+                                <p class="text-xs text-gray-500">PDF, DOCX, PNG, JPG (MAX. 10MB)</p>
+                            </div>
+                            <input id="fileUpload" name="fileUpload" type="file" class="hidden" multiple required>
+                        </label>
+                    </div>
+                     <p id="file-error" class="text-red-500 text-xs mt-1 hidden">Debe adjuntar al menos un archivo.</p>
+                     <div id="file-list" class="mt-4 text-sm text-gray-600"></div>
+                </fieldset>
+                
+                <!-- Botón de envío -->
+                <div class="mt-8 text-center">
+                    <button type="submit" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-12 rounded-lg focus:outline-none focus:ring-4 focus:ring-blue-300 transition-transform transform hover:scale-105 duration-200">
+                        <span id="button-text">Registrar Documento</span>
+                        <span id="button-spinner" class="hidden">
+                            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            Procesando...
+                        </span>
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Mensaje de éxito (oculto por defecto) -->
+            <div id="success-message" class="hidden text-center p-8 bg-green-50 border border-green-200 rounded-lg">
+                <svg class="w-16 h-16 mx-auto text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <h2 class="text-2xl font-bold text-gray-800 mt-4">¡Registro Exitoso!</h2>
+                <p class="text-gray-600 mt-2">Su documento ha sido recibido. Se ha generado el siguiente código de seguimiento:</p>
+                <p id="tracking-code" class="text-2xl font-mono font-bold text-blue-600 bg-blue-100 rounded-lg py-2 px-4 mt-4 inline-block"></p>
+                <p class="text-gray-500 mt-4 text-sm">Recibirá una copia de este registro en su correo electrónico.</p>
+                <button id="new-form-button" class="mt-6 bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-6 rounded-lg transition duration-200">Registrar nuevo documento</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Referencias a los elementos del DOM
+            const form = document.getElementById('documentForm');
+            const fileInput = document.getElementById('fileUpload');
+            const dropZone = document.getElementById('drop-zone');
+            const uploadText = document.getElementById('upload-text');
+            const fileListContainer = document.getElementById('file-list');
+            const submitButton = form.querySelector('button[type="submit"]');
+            const buttonText = document.getElementById('button-text');
+            const buttonSpinner = document.getElementById('button-spinner');
+            const successMessage = document.getElementById('success-message');
+            const newFormButton = document.getElementById('new-form-button');
+
+            // --- Funcionalidad de arrastrar y soltar archivos ---
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('drag-over');
+            });
+
+            dropZone.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('drag-over');
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('drag-over');
+                const files = e.dataTransfer.files;
+                if (files.length) {
+                    fileInput.files = files;
+                    updateFileList();
+                }
+            });
+
+            fileInput.addEventListener('change', updateFileList);
+
+            function updateFileList() {
+                fileListContainer.innerHTML = ''; // Limpiar lista anterior
+                const files = fileInput.files;
+                if (files.length > 0) {
+                    const list = document.createElement('ul');
+                    list.className = 'list-disc list-inside space-y-1';
+                    for (const file of files) {
+                        const li = document.createElement('li');
+                        li.textContent = `${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+                        list.appendChild(li);
+                    }
+                    fileListContainer.appendChild(list);
+                    uploadText.textContent = `${files.length} archivo(s) seleccionado(s)`;
+                    hideError(fileInput);
+                } else {
+                    uploadText.innerHTML = '<span class="font-semibold">Click para subir</span> o arrastra y suelta';
+                }
+            }
+            
+            // --- Validación y envío del formulario ---
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (validateForm()) {
+                    // Simular envío
+                    buttonText.classList.add('hidden');
+                    buttonSpinner.classList.remove('hidden');
+                    submitButton.disabled = true;
+
+                    setTimeout(() => {
+                        // Ocultar formulario y mostrar mensaje de éxito
+                        form.classList.add('hidden');
+                        successMessage.classList.remove('hidden');
+                        
+                        // Generar un código de seguimiento
+                        const trackingCode = `TR-${Date.now().toString().slice(-6)}`;
+                        document.getElementById('tracking-code').textContent = trackingCode;
+                        
+                        // Resetear el estado del botón
+                        buttonText.classList.remove('hidden');
+                        buttonSpinner.classList.add('hidden');
+                        submitButton.disabled = false;
+                    }, 2000);
+                }
+            });
+            
+            newFormButton.addEventListener('click', () => {
+                successMessage.classList.add('hidden');
+                form.classList.remove('hidden');
+                form.reset();
+                fileListContainer.innerHTML = '';
+                uploadText.innerHTML = '<span class="font-semibold">Click para subir</span> o arrastra y suelta';
+            });
+            
+            // --- Funciones de validación ---
+            function validateForm() {
+                let isValid = true;
+                const requiredFields = form.querySelectorAll('[required]');
+                
+                requiredFields.forEach(field => {
+                    // Ocultar errores previos
+                    hideError(field);
+                    
+                    let fieldValid = true;
+                    if (field.type === 'file') {
+                        if (field.files.length === 0) {
+                            fieldValid = false;
+                        }
+                    } else if (field.type === 'email') {
+                        if (!field.value.trim() || !/^\S+@\S+\.\S+$/.test(field.value)) {
+                            fieldValid = false;
+                        }
+                    } else {
+                        if (!field.value.trim()) {
+                            fieldValid = false;
+                        }
+                    }
+
+                    if(!fieldValid) {
+                        showError(field);
+                        isValid = false;
+                    }
+                });
+                
+                return isValid;
+            }
+
+            function showError(field) {
+                let errorElement;
+                if (field.type === 'file') {
+                    errorElement = document.getElementById('file-error');
+                    dropZone.querySelector('label').classList.add('border-red-500');
+                } else {
+                    errorElement = field.nextElementSibling;
+                    field.classList.add('border-red-500');
+                }
+                
+                if (errorElement) {
+                    errorElement.classList.remove('hidden');
+                }
+            }
+
+            function hideError(field) {
+                let errorElement;
+                if (field.type === 'file') {
+                    errorElement = document.getElementById('file-error');
+                    dropZone.querySelector('label').classList.remove('border-red-500');
+                } else {
+                    errorElement = field.nextElementSibling;
+                    field.classList.remove('border-red-500');
+                }
+                
+                if (errorElement) {
+                    errorElement.classList.add('hidden');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
